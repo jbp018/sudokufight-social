@@ -1955,7 +1955,8 @@
       "item": "trio_oculto"
     },
     "ref": "trio_oculto",
-    "done": false,
-    "n": 3
+    "done": true,
+    "n": 3,
+    "skipped": true
   }
 ]
