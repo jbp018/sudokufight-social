@@ -1908,5 +1908,54 @@
     "ref": null,
     "done": true,
     "n": 1
+  },
+  {
+    "date": "2026-11-29",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-11-28"
+    },
+    "ref": null,
+    "done": true,
+    "n": 0
+  },
+  {
+    "date": "2026-11-29",
+    "slot": "post",
+    "type": "novedad",
+    "time": "12:00",
+    "args": {
+      "id": "rivals",
+      "repost": true
+    },
+    "ref": "rivals:visual",
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-11-29",
+    "slot": "story",
+    "type": "edu",
+    "time": "14:00",
+    "args": {
+      "item": "velocidad"
+    },
+    "ref": "velocidad",
+    "done": false,
+    "n": 2
+  },
+  {
+    "date": "2026-11-29",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "trio_oculto"
+    },
+    "ref": "trio_oculto",
+    "done": false,
+    "n": 3
   }
 ]
