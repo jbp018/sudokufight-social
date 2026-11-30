@@ -1958,5 +1958,52 @@
     "done": true,
     "n": 3,
     "skipped": true
+  },
+  {
+    "date": "2026-11-30",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-11-29"
+    },
+    "ref": null,
+    "done": true,
+    "n": 0
+  },
+  {
+    "date": "2026-11-30",
+    "slot": "story",
+    "type": "ranking_month",
+    "time": "07:10",
+    "args": {},
+    "ref": null,
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-11-30",
+    "slot": "post",
+    "type": "novedad",
+    "time": "12:00",
+    "args": {
+      "id": "records",
+      "repost": true
+    },
+    "ref": "records:visual",
+    "done": false,
+    "n": 2
+  },
+  {
+    "date": "2026-11-30",
+    "slot": "story",
+    "type": "edu",
+    "time": "14:00",
+    "args": {
+      "item": "cuarteto"
+    },
+    "ref": "cuarteto",
+    "done": false,
+    "n": 3
   }
 ]
