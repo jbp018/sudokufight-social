@@ -6,6 +6,7 @@ formato story y post (theme.set_format).
     python extra_cards.py     # vistas previas en output/
 """
 import json
+from datetime import date
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -20,7 +21,8 @@ from theme import (
 
 DIR = Path(__file__).resolve().parent
 ACHIEVEMENTS = json.loads((DIR / "achievements.json").read_text(encoding="utf-8"))
-EDU = json.loads((DIR / "content" / "edu.json").read_text(encoding="utf-8"))
+EDU = (json.loads((DIR / "content" / "edu.json").read_text(encoding="utf-8"))
+       + json.loads((DIR / "content" / "navidad.json").read_text(encoding="utf-8")))
 NOVEDADES = json.loads((DIR / "content" / "novedades.json").read_text(encoding="utf-8"))
 NOVEDAD_SHOTS = json.loads((DIR / "content" / "novedad_shots.json").read_text(encoding="utf-8"))
 
@@ -29,7 +31,22 @@ EDU_LABEL = {
     "truco": ("💡", "TRUCO DE SUDOKU"),
     "mejora": ("🚀", "PARA MEJORAR"),
     "curiosidad": ("🧠", "CURIOSIDAD"),
+    "app": ("📱", "DENTRO DE LA APP"),
+    "navidad": ("🎄", "NAVIDAD"),
 }
+
+
+def resolve_item(item: dict, today) -> dict:
+    """Rellena los huecos de fecha de las piezas de temporada ({dias}: cuenta
+    atrás hasta la última casilla del adviento)."""
+    if "{" not in item["title"] + item["body"]:
+        return item
+    left = (date(today.year, 12, 24) - today).days
+    dias = f"{left} día" + ("" if left == 1 else "s")
+    out = dict(item)
+    for k in ("title", "body"):
+        out[k] = item[k].replace("{dias}", dias)
+    return out
 
 
 def _centered(draw, text, fnt, y, fill):
@@ -177,7 +194,15 @@ def render_edu_card(out_path: Path, item: dict) -> None:
     spec = diagrams.get(item["id"])
     if spec:
         return _render_edu_visual(out_path, item, spec)
+    if item.get("shots"):
+        emoji, label = EDU_LABEL[item["kind"]]
+        return _render_shots_card(out_path, emoji, label, item["title"], item["shots"], item["donde"],
+                                  "Pruébalo tú · descárgala gratis")
     img = T.new_canvas()
+    if item["kind"] == "navidad":  # un halo verde, como la tarjeta del calendario
+        halo = glow(T.W // 2, T.H // 2, 760, (30, 140, 80), max_alpha=130)
+        img.paste(halo, (0, 0), halo)
+        _snow(img)
     draw = ImageDraw.Draw(img)
     T.draw_header(img, draw, centered=True)
 
@@ -201,9 +226,24 @@ def render_edu_card(out_path: Path, item: dict) -> None:
         _centered(draw, line, bf, body_y, STEEL)
         body_y += 54
 
-    draw_cta(draw, "Pon a prueba tu técnica · descárgala gratis")
+    draw_cta(draw, "Juega el reto de hoy · descárgala gratis" if item["kind"] == "navidad"
+             else "Pon a prueba tu técnica · descárgala gratis")
     T.OUTPUT.mkdir(exist_ok=True)
     img.save(out_path)
+
+
+def _snow(img: Image.Image) -> None:
+    """Copos sueltos, siempre los mismos (la imagen de un día no cambia al repetirla)."""
+    import random as _r
+    rng = _r.Random(7)
+    layer = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    for _ in range(46):
+        x, y, r = rng.randrange(T.W), rng.randrange(T.H), rng.choice((3, 4, 5, 7))
+        if 0.27 * T.H < y < 0.80 * T.H and 40 < x < T.W - 40:  # el centro, limpio: ahí va el texto
+            continue
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(255, 255, 255, rng.choice((60, 90, 130))))
+    img.paste(layer, (0, 0), layer)
 
 
 def render_novedad_card(out_path: Path, item: dict) -> None:
@@ -213,6 +253,13 @@ def render_novedad_card(out_path: Path, item: dict) -> None:
     if not cfg:
         return _render_novedad_text(out_path, item)
 
+    return _render_shots_card(out_path, item["emoji"], "NOVEDAD", item["title"], cfg["shots"], cfg["donde"],
+                              "Actualiza la app · descárgala gratis")
+
+
+def _render_shots_card(out_path: Path, emoji: str, label: str, title: str, shots: list, donde: str,
+                       cta: str) -> None:
+    """Etiqueta, título, la app dentro de un móvil y dónde encontrarla."""
     img = T.new_canvas()
     halo = glow(T.W // 2, (T.header_bottom() + T.cta_top()) // 2, 620, (24, 95, 165), max_alpha=70)
     img.paste(halo, (0, 0), halo)
@@ -221,18 +268,17 @@ def render_novedad_card(out_path: Path, item: dict) -> None:
 
     top = T.header_bottom() + 36
     ef, lf = font(EMOJI_FONT, 34), font("seguisb.ttf", 34)
-    label = "NOVEDAD"
-    emoji_w = draw.textlength(item["emoji"] + " ", font=ef)
+    emoji_w = draw.textlength(emoji + " ", font=ef)
     start = (T.W - emoji_w - draw.textlength(label, font=lf)) / 2
     cy = top + 24
-    draw.text((start, text_centered_y(draw, item["emoji"], ef, cy)), item["emoji"] + " ", font=ef, embedded_color=True)
+    draw.text((start, text_centered_y(draw, emoji, ef, cy)), emoji + " ", font=ef, embedded_color=True)
     draw.text((start + emoji_w, text_centered_y(draw, label, lf, cy)), label, font=lf, fill=GOLD)
-    _centered(draw, item["title"], fit_font(draw, item["title"], "segoeuib.ttf", 60, T.W - 120), top + 62, WHITE)
+    _centered(draw, title, fit_font(draw, title, "segoeuib.ttf", 60, T.W - 120), top + 62, WHITE)
 
     pf, pef = font("segoeui.ttf", 30), font(EMOJI_FONT, 30)
     donde_y = T.cta_top() - 76
     pin_w = draw.textlength("📍 ", font=pef)
-    text = cfg["donde"]
+    text = donde
     total = pin_w + draw.textlength(text, font=pf)
     if total > T.W - 120:  # texto largo: se achica para que no se salga
         pf = fit_font(draw, text, "segoeui.ttf", 30, T.W - 120 - pin_w)
@@ -244,10 +290,10 @@ def render_novedad_card(out_path: Path, item: dict) -> None:
 
     area_top = top + 62 + 115
     area_bottom = donde_y - 24
-    mock = mockups.compose([tuple(s) for s in cfg["shots"]], T.W - 80, area_bottom - area_top)
+    mock = mockups.compose([tuple(sh) for sh in shots], T.W - 80, area_bottom - area_top)
     img.paste(mock, ((T.W - mock.width) // 2, area_top + (area_bottom - area_top - mock.height) // 2), mock)
 
-    draw_cta(draw, "Actualiza la app · descárgala gratis")
+    draw_cta(draw, cta)
     T.OUTPUT.mkdir(exist_ok=True)
     img.save(out_path)
 

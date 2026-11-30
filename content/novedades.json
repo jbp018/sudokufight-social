@@ -26,5 +26,12 @@
   "desde": "1.2.5",
   "title": "Descubre un logro oculto",
   "body": "Sin Premium, los logros que te faltan salen tapados. Ahora puedes tocar uno y, viendo un anuncio, descubrir qué es mientras sigas en esa pantalla.\n\nEstá en Estadísticas → Logros: toca cualquier logro con 🔒. Con Premium los ves todos, siempre y sin anuncios."
+ },
+ {
+  "id": "adviento",
+  "emoji": "🎄",
+  "desde": "1.2.6",
+  "title": "Calendario de adviento",
+  "body": "Del 1 al 24 de diciembre, cada sudoku del día que completes abre una casilla. Con 8 y 16 casillas ganas logros, y quien abra las 24 tendrá un premio sorpresa el día de Navidad.\n\nEstá en Inicio, en la tarjeta verde. Y hasta Reyes la app se viste de Navidad: si prefieres sin nieve, se quita en Ajustes → Navidad."
  }
 ]

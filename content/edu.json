@@ -298,5 +298,270 @@
   "kind": "curiosidad",
   "title": "Con 17 pistas basta",
   "body": "Se demostró en 2012 que no existe ningún sudoku con solución única y menos de 17 pistas. Con 17 sí hay, pero son rarísimos y extremadamente difíciles."
+ },
+ {
+  "id": "rectangulo_unico",
+  "kind": "truco",
+  "title": "Rectángulo único",
+  "body": "Si tres esquinas de un rectángulo (repartido en dos cajas) solo admiten el mismo par de números, la cuarta no puede ser ninguno de los dos: si lo fuera, el sudoku tendría dos soluciones."
+ },
+ {
+  "id": "xyz_wing",
+  "kind": "truco",
+  "title": "XYZ-Wing",
+  "body": "Un pivote con tres candidatos (X, Y, Z) ve a dos celdas con XZ e YZ. Sea cual sea el valor del pivote, la Z acabará en una de las tres: cualquier celda que vea a las tres no puede ser Z."
+ },
+ {
+  "id": "skyscraper",
+  "kind": "truco",
+  "title": "Rascacielos",
+  "body": "Dos filas donde un número solo cabe en dos celdas, y una de esas celdas comparte columna. Las otras dos celdas son los extremos: cualquier celda que vea a ambos extremos no puede llevar ese número."
+ },
+ {
+  "id": "apuntador_tres",
+  "kind": "truco",
+  "title": "Apuntadores de tres",
+  "body": "Los apuntadores no son solo de dos celdas. Si en una caja un número solo cabe en tres celdas de una misma fila, ya no puede ir en el resto de esa fila, fuera de la caja."
+ },
+ {
+  "id": "menos_candidatos",
+  "kind": "truco",
+  "title": "Busca las celdas con pocas opciones",
+  "body": "Recorre el tablero con anotaciones y fíjate en las celdas con solo dos candidatos. Son las que se rompen primero: un solo número colocado cerca y se convierten en un single."
+ },
+ {
+  "id": "limpia_al_colocar",
+  "kind": "truco",
+  "title": "Limpia al colocar",
+  "body": "Cada vez que pongas un número, borra ese mismo candidato de su fila, su columna y su caja. Tardas cinco segundos y evitas la causa de la mayoría de bloqueos: un candidato que ya no cabe."
+ },
+ {
+  "id": "pares_en_cajas",
+  "kind": "truco",
+  "title": "Los pares también valen en cajas y columnas",
+  "body": "Un par desnudo no es cosa de filas. En una columna o en una caja funciona igual: dos celdas con los mismos dos candidatos se quedan con ellos y se borran del resto de esa unidad."
+ },
+ {
+  "id": "forzar",
+  "kind": "truco",
+  "title": "Probar una celda de dos",
+  "body": "Cuando no ves ningún patrón, elige una celda con dos candidatos, supón uno y sigue. Si llegas a una contradicción, era el otro. Úsalo como último recurso: es lento y fácil de liar."
+ },
+ {
+  "id": "tres_en_caja",
+  "kind": "truco",
+  "title": "La caja casi completa",
+  "body": "Una caja con siete u ocho números colocados se acaba sola. Antes de anotar nada, busca las cajas, filas y columnas casi llenas: son las más baratas de resolver."
+ },
+ {
+  "id": "rival_mejor",
+  "kind": "mejora",
+  "title": "Juega contra alguien mejor",
+  "body": "Ganar siempre al mismo rival no enseña nada. Uno un poco mejor que tú te obliga a ir más rápido y a ver patrones que no veías. Pierdes alguna, pero aprendes mucho más."
+ },
+ {
+  "id": "analiza_derrotas",
+  "kind": "mejora",
+  "title": "Aprende de lo que pierdes",
+  "body": "Tras una derrota, piensa dónde se te fue el tiempo: ¿buscando un número, dudando o corrigiendo un error? Cada respuesta pide un entrenamiento distinto."
+ },
+ {
+  "id": "no_anotes_de_mas",
+  "kind": "mejora",
+  "title": "No anotes de más",
+  "body": "En un sudoku fácil, anotar todo el tablero te hace más lento. Anota solo cuando te atasques, y solo en las cajas que lo necesiten: así gastas el lápiz donde sirve."
+ },
+ {
+  "id": "leer_fila",
+  "kind": "mejora",
+  "title": "Lee la fila de un vistazo",
+  "body": "Entrena a ver una fila y saber qué dos o tres números le faltan sin contarlos uno a uno. Es la habilidad que más tiempo ahorra y se consigue solo con repetición."
+ },
+ {
+  "id": "cambia_de_zona",
+  "kind": "mejora",
+  "title": "Cambia de zona",
+  "body": "Si llevas un minuto mirando la misma caja, déjala y vete a otra. Al volver, lo que no veías suele estar a la vista: tu cabeza también se atasca por insistir."
+ },
+ {
+  "id": "objetivo_realista",
+  "kind": "mejora",
+  "title": "Ponte una meta pequeña",
+  "body": "«Ser el mejor» no se mide. «Bajar medio minuto mi media en fácil» sí. Elige una meta concreta, alcanzable en un par de semanas, y compárate con tu yo de la semana pasada."
+ },
+ {
+  "id": "jugar_fresco",
+  "kind": "mejora",
+  "title": "Juega cuando estés fresco",
+  "body": "Un sudoku exige atención sostenida. Tus mejores tiempos suelen llegar cuando estás despejado, no tras un día largo. Si hoy no sale, déjalo para mañana."
+ },
+ {
+  "id": "racha_reto",
+  "kind": "mejora",
+  "title": "La racha del reto",
+  "body": "Cada día seguido que completas el reto del día suma a tu racha. Es lo que más engancha de la app: con cinco minutos al día no hace falta nada más."
+ },
+ {
+  "id": "sabado_medio",
+  "kind": "mejora",
+  "title": "Los sábados, nivel medio",
+  "body": "De lunes a viernes y el domingo, el reto del día es fácil. El sábado sube a medio, porque es el día con más tiempo libre. Prepara un buen café."
+ },
+ {
+  "id": "modo_individual",
+  "kind": "mejora",
+  "title": "Individual: tu laboratorio",
+  "body": "Sin rival y sin presión. En Individual juegas solo, ves cómo mejoras y pruebas técnicas nuevas sin que nadie te meta prisa. Ideal para entrenar antes de un Cara a cara."
+ },
+ {
+  "id": "coop_aprender",
+  "kind": "mejora",
+  "title": "Aprende en cooperativo",
+  "body": "Jugar en cooperativo con alguien que sabe más es la mejor clase: ves en qué celda empieza y qué número elige primero. Y si sabes más tú, te toca enseñar, que también ayuda."
+ },
+ {
+  "id": "invita_amigo",
+  "kind": "mejora",
+  "title": "Invita a un amigo",
+  "body": "Cada tarjeta que compartes del reto del día lleva tu código. Quien se registre con él se lleva 3 días de Premium. Una excusa perfecta para retar a quien sabes que te pica."
+ },
+ {
+  "id": "deshacer",
+  "kind": "mejora",
+  "title": "Deshacer no es hacer trampa",
+  "body": "Equivocarte y deshacer es parte del juego. Usa el deshacer sin culpa: cada error te enseña qué mirar, y lo importante es no perder el hilo del tablero."
+ },
+ {
+  "id": "clasificaciones",
+  "kind": "howto",
+  "title": "Hoy, mes y año",
+  "body": "Hay tres clasificaciones. La de hoy se decide por tiempo. Las del mes y del año, por puntos acumulados: no hace falta ganar un día para subir, basta con ser constante."
+ },
+ {
+  "id": "cooperativo_reglas",
+  "kind": "howto",
+  "title": "Cooperativo, paso a paso",
+  "body": "Los dos jugadores completan el mismo tablero a la vez. Cada número que pones lo ve tu compañero: hablad antes de arriesgar y repartíos zonas para no pisaros."
+ },
+ {
+  "id": "euler",
+  "kind": "curiosidad",
+  "title": "Un abuelo matemático",
+  "body": "En el siglo XVIII el matemático suizo Euler estudió los «cuadrados latinos»: cuadrículas donde ningún símbolo se repite en fila ni columna. El sudoku es uno, con una condición extra: las cajas."
+ },
+ {
+  "id": "nombre",
+  "kind": "curiosidad",
+  "title": "¿Qué significa «sudoku»?",
+  "body": "Es una abreviatura de una frase japonesa que viene a decir «los números deben quedar solteros»: cada cifra, sola en su fila, su columna y su caja."
+ },
+ {
+  "id": "times_2004",
+  "kind": "curiosidad",
+  "title": "El boom llegó con un periódico",
+  "body": "En 2004 el diario británico The Times publicó su primer sudoku. En unos meses, medio mundo lo seguía: de pasatiempo casi desconocido a obsesión de metro y de desayuno."
+ },
+ {
+  "id": "distintos",
+  "kind": "curiosidad",
+  "title": "5.472.730.538",
+  "body": "Son los sudokus «esencialmente distintos»: si cuentas como iguales los que solo cambian al girar, reflejar o renombrar números. Sigue siendo un número enorme para 81 casillas."
+ },
+ {
+  "id": "simbolos",
+  "kind": "curiosidad",
+  "title": "No hacen falta números",
+  "body": "Un sudoku funciona igual con letras, colores o dibujos: solo importa que haya nueve símbolos distintos. Los números son una costumbre, no una regla matemática."
+ },
+ {
+  "id": "inkala",
+  "kind": "curiosidad",
+  "title": "El «más difícil del mundo»",
+  "body": "En 2012 el matemático finlandés Arto Inkala presentó un sudoku al que llamó el más difícil del mundo. Tiene solución única, pero exige técnicas que casi nadie usa a mano."
+ },
+ {
+  "id": "tamanos",
+  "kind": "curiosidad",
+  "title": "Hay sudokus de 16×16",
+  "body": "El clásico es de 9×9 porque 9 = 3×3 y las cajas son cuadradas. Con 16 (4×4) o 25 (5×5) se pueden hacer versiones mucho más grandes, pero cuesta encontrar quien las resuelva."
+ },
+ {
+  "id": "ordenador",
+  "kind": "curiosidad",
+  "title": "Un ordenador lo resuelve en milisegundos",
+  "body": "Probando combinaciones, un programa resuelve cualquier sudoku en una fracción de segundo. Por eso lo bonito es hacerlo con lógica: es tú contra el tablero, no contra la fuerza bruta."
+ },
+ {
+  "id": "app_record",
+  "kind": "app",
+  "title": "Tu récord, en dorado",
+  "body": "Cada vez que bates tu mejor tiempo en un nivel, la app lo celebra con esta tarjeta y te dice cuántos segundos has recortado a tu marca anterior.",
+  "shots": [
+   [
+    "record_tarjeta.png",
+    "card"
+   ]
+  ],
+  "donde": "Estadísticas → Resumen → Tus récords"
+ },
+ {
+  "id": "app_logros",
+  "kind": "app",
+  "title": "Más de 100 logros",
+  "body": "Hay logros de todo tipo, y algunos están ocultos hasta que los consigues. Cada vez que desbloqueas uno, la app te avisa con su propia tarjeta.",
+  "shots": [
+   [
+    "logro_desbloqueado.png",
+    "card"
+   ]
+  ],
+  "donde": "Estadísticas → Logros"
+ },
+ {
+  "id": "app_estadisticas",
+  "kind": "app",
+  "title": "Tu resumen, siempre a mano",
+  "body": "Tus récords por nivel, cuántos retos del día has completado, tus puntos, tus podios y tu mejor puesto. Todo en una sola pantalla para ver cómo vas.",
+  "shots": [
+   [
+    "estadisticas_resumen.png",
+    "screen"
+   ]
+  ],
+  "donde": "Estadísticas → Resumen"
+ },
+ {
+  "id": "app_rivales",
+  "kind": "app",
+  "title": "Conoce a tus rivales",
+  "body": "Con cada rival ves el cara a cara: quién gana más veces, sus batallas más igualadas y las últimas partidas. Con un solo toque, desde la lista de rivales.",
+  "shots": [
+   [
+    "rivales_lista.png",
+    "screen"
+   ],
+   [
+    "rival_cara_a_cara.png",
+    "screen"
+   ],
+   [
+    "rival_batallas.png",
+    "screen"
+   ]
+  ],
+  "donde": "Estadísticas → Rivales → toca a un rival"
+ },
+ {
+  "id": "app_modos",
+  "kind": "app",
+  "title": "Elige cómo jugar",
+  "body": "Cara a cara, mejor tiempo, cooperativo o individual; y tres dificultades. Eliges rival (o aleatorio), el modo y el nivel, y buscas oponente en un toque.",
+  "shots": [
+   [
+    "inicio_modos.png",
+    "screen"
+   ]
+  ],
+  "donde": "Inicio → Nueva partida"
  }
 ]

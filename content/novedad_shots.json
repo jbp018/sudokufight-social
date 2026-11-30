@@ -40,5 +40,38 @@
   ],
   "donde": "Completa el reto → Ver clasificación → Compartir",
   "republicar": true
+ },
+ "adviento": {
+  "shots": [
+   [
+    "home_navidad.png",
+    "screen"
+   ],
+   [
+    "adviento_calendario.png",
+    "screen"
+   ],
+   [
+    "logros_navidad.png",
+    "screen"
+   ]
+  ],
+  "donde": "Inicio → tarjeta verde «Calendario de adviento»",
+  "prioridad": true
+ },
+ "logroOculto": {
+  "shots": [
+   [
+    "logros_ocultos.png",
+    "screen"
+   ],
+   [
+    "logro_oculto_aviso.png",
+    "card",
+    0.62
+   ]
+  ],
+  "donde": "Estadísticas → Logros → toca un logro con candado",
+  "republicar": true
  }
 }

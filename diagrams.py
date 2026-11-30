@@ -215,6 +215,18 @@ def _catalog() -> dict:
             "caption": "El 7 solo cabe en dos columnas de dos filas: ocupará una diagonal u otra, y se borra del resto de esas columnas.",
             "legend": [(GOLD, "Las cuatro esquinas"), (RED, "Se elimina")],
         },
+        "trio_oculto": {
+            **_hidden_set([S(2, 5, 8), 4, S(1, 5, 9), S(1, 7, 8), 6, S(2, 7, 9), 3,
+                           S(1, 7, 8), S(1, 7, 8)], idx=(0, 2, 5), digits=(2, 5, 9)),
+            "caption": "El 2, el 5 y el 9 solo caben en tres celdas de la fila: esas celdas son suyas, y se borra cualquier otro candidato.",
+            "legend": [(GOLD, "El trío oculto"), (RED, "Se elimina")],
+        },
+        "cuarteto": {
+            **_naked_set([S(1, 3), S(3, 6), S(6, 8), S(1, 8), S(5, 6, 7, 9), 2,
+                          S(3, 5, 7, 9), 4, S(7, 8, 9)], idx=(0, 1, 2, 3), digits=(1, 3, 6, 8)),
+            "caption": "Cuatro celdas cuyos candidatos son solo 1, 3, 6 y 8 se los reparten: se borran del resto de la fila.",
+            "legend": [(GOLD, "El cuarteto"), (RED, "Se elimina")],
+        },
         "single_desnudo": {
             **_naked_single(),
             "caption": None,  # se rellena abajo: depende del número que salga

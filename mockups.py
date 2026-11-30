@@ -78,7 +78,8 @@ def compose(shots: list, max_w: int, max_h: int) -> Image.Image:
     order = {1: [0], 2: [0, 1], 3: [0, 2, 1]}[n]  # orden de pegado: la central, la última (delante)
 
     def build(h):
-        built = [phone(name, kind, round(h * s)) for (name, kind), s in zip(shots, scales)]
+        # cada captura puede llevar un tercer valor: su tamaño relativo (p. ej. un aviso, más pequeño que una pantalla)
+        built = [phone(sh[0], sh[1], round(h * s * (sh[2] if len(sh) > 2 else 1.0))) for sh, s in zip(shots, scales)]
         items = [b[0] for b in built]
         pads = [b[1] for b in built]
         bodies = [it.width - 2 * p for it, p in zip(items, pads)]  # ancho sin la sombra

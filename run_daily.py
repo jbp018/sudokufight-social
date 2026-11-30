@@ -73,7 +73,7 @@ def render_piece(piece: dict, data: dict | None, out: Path, today: date) -> bool
         ach = next(x for x in extra_cards.ACHIEVEMENTS if x["title"] == a["title"])
         extra_cards.render_achievement_card(out, ach)
     elif ctype == "edu":
-        item = next(x for x in extra_cards.EDU if x["id"] == a["item"])
+        item = extra_cards.resolve_item(next(x for x in extra_cards.EDU if x["id"] == a["item"]), today)
         extra_cards.render_edu_card(out, item)
     elif ctype == "novedad":
         item = next(x for x in extra_cards.NOVEDADES if x["id"] == a["id"])
@@ -88,8 +88,11 @@ def caption_for(piece: dict, data: dict | None, today: date) -> str:
     """Pie de foto de los posts (las stories no llevan)."""
     ctype, a = piece["type"], piece["args"]
     if ctype == "edu":
-        item = next(x for x in extra_cards.EDU if x["id"] == a["item"])
-        return f"{item['title']}\n\n{item['body']}\n\nGuárdalo para tu próxima partida 📌\n\n{DOWNLOAD}\n\n{HASHTAGS}"
+        item = extra_cards.resolve_item(next(x for x in extra_cards.EDU if x["id"] == a["item"]), today)
+        closing = {"navidad": "Felices fiestas desde Sudoku Fight 🎄", "app": "Pruébalo en la app 📱"}.get(
+            item["kind"], "Guárdalo para tu próxima partida 📌")
+        tags = HASHTAGS + (" #navidad #adviento" if item["kind"] == "navidad" else "")
+        return f"{item['title']}\n\n{item['body']}\n\n{closing}\n\n{DOWNLOAD}\n\n{tags}"
 
     if ctype == "novedad":
         item = next(x for x in extra_cards.NOVEDADES if x["id"] == a["id"])

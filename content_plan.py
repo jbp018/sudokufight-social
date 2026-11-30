@@ -45,6 +45,7 @@ DIR = Path(__file__).resolve().parent
 HISTORY = DIR / "history.json"
 
 STORY_SLOTS = ["14:00", "19:30"]
+SEASON_SHARE = 0.5  # fracción de las stories de contenido que son de temporada, mientras haya
 EDU_WEIGHT, DUEL_WEIGHT, ACHIEVEMENT_WEIGHT = 7, 2, 1
 DUEL_COOLDOWN_DAYS = 4
 ACHIEVEMENT_COOLDOWN_DAYS = 7
@@ -90,6 +91,12 @@ def _vt(version: str) -> tuple:
     return tuple(int(x) for x in version.split("."))
 
 
+def _in_window(today: date, est: dict) -> bool:
+    """¿Cae hoy dentro de la ventana de temporada (MM-DD a MM-DD, puede cruzar el año)?"""
+    md, desde, hasta = today.strftime("%m-%d"), est["desde"], est["hasta"]
+    return desde <= md <= hasta if desde <= hasta else (md >= desde or md <= hasta)
+
+
 def _month_key(d: date) -> str:
     return f"{d.year}-{d.month:02d}"
 
@@ -128,9 +135,20 @@ def build_day(today: date, history: list) -> list:
     if today.day == 15:
         add("post", "ranking_year", "12:30")
 
+    # Piezas de temporada (Navidad...): las de fecha fija entran siempre ese día;
+    # las demás se reparten entre las stories de contenido mientras dure la ventana.
+    seasonal = [i for i in extra_cards.EDU if i.get("estacional") and _in_window(today, i["estacional"])]
+    fixed_post = False
+    for i in seasonal:
+        if i.get("fijo"):
+            slot = i["fijo"].get("slot", "story")
+            fixed_post |= slot == "post"
+            add(slot, "edu", i["fijo"]["hora"], {"item": i["id"]}, i["id"])
+    seasonal_ids = [i["id"] for i in seasonal if not i.get("fijo")]
+
     taken_edu = set()
-    edu_ids = [i["id"] for i in extra_cards.EDU]
-    if today.weekday() in (1, 4):  # martes y viernes: los posts, mejor con diagrama
+    edu_ids = [i["id"] for i in extra_cards.EDU if not i.get("estacional")]
+    if today.weekday() in (1, 4) and not fixed_post:  # martes y viernes: los posts, mejor con diagrama
         ref = _pick_least_recent(history, today, "edu", list(diagrams.CATALOG), taken_edu)
         taken_edu.add(ref)
         add("post", "edu", "13:00", {"item": ref}, ref)
@@ -152,7 +170,8 @@ def build_day(today: date, history: list) -> list:
                     pending.append((n["id"], False))
                 elif extra_cards.NOVEDAD_SHOTS.get(n["id"], {}).get("republicar") and f"{n['id']}:visual" not in announced:
                     pending.append((n["id"], True))
-            if pending:
+            if pending:  # primero las de temporada (`prioridad`): pierden valor si esperan
+                pending.sort(key=lambda p: not extra_cards.NOVEDAD_SHOTS.get(p[0], {}).get("prioridad"))
                 nid, repost = pending[0]
                 add("post", "novedad", "12:00", {"id": nid, "repost": repost}, f"{nid}:visual" if repost else nid)
 
@@ -168,6 +187,12 @@ def build_day(today: date, history: list) -> list:
             options.append(("achievement", ACHIEVEMENT_WEIGHT))
         types, weights = zip(*options)
         ctype = random.choices(types, weights=weights, k=1)[0]
+        pool = [r for r in seasonal_ids if r not in taken_edu]
+        if pool and random.random() < SEASON_SHARE:
+            ref = _pick_least_recent(history, today, "edu", pool, taken_edu)
+            taken_edu.add(ref)
+            add("story", "edu", time, {"item": ref}, ref)
+            continue
         used_today.add(ctype)
         if ctype == "edu":
             ref = _pick_least_recent(history, today, "edu", edu_ids, taken_edu)
