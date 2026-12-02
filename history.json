@@ -2115,5 +2115,42 @@
     "ref": "forzar",
     "done": false,
     "n": 8
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-01"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "post",
+    "type": "novedad",
+    "time": "12:00",
+    "args": {
+      "id": "adviento",
+      "repost": false
+    },
+    "ref": "adviento",
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "euler"
+    },
+    "ref": "euler",
+    "done": false,
+    "n": 2
   }
 ]
