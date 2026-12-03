@@ -2,12 +2,11 @@ name: Publicar
 
 on:
   schedule:
-    # UTC, cada 10 min de 05:03 a 20:53 (07:00 a 22:53 en horario de verano).
-    # GitHub descarta o retrasa muchas pasadas programadas (aterrizan ~10 %),
-    # así que se piden muchas para que alguna caiga cerca de la hora. Cada
-    # ejecución publica lo que ya toque según el plan del día y no hace nada
-    # si no hay nada.
-    - cron: "3,13,23,33,43,53 5-20 * * *"
+    # GitHub lanza los trabajos programados cuando le da la gana (a veces uno al
+    # día), así que esto es solo el respaldo por si el relevo se rompe. Lo
+    # normal es que cada ejecución se quede viva unas 5 h y lance la siguiente
+    # al terminar (último paso): así siempre hay una mirando el plan.
+    - cron: "17 5,8,11,14,17,20 * * *"
   workflow_dispatch:
     inputs:
       modo:
@@ -18,6 +17,7 @@ on:
 
 permissions:
   contents: write
+  actions: write  # para lanzar el siguiente relevo
 
 concurrency:
   group: publicar
@@ -25,6 +25,7 @@ concurrency:
 
 jobs:
   publicar:
+    timeout-minutes: 350  # el tope de GitHub son 360
     # Windows: las tarjetas usan Segoe UI y Segoe UI Emoji, que solo vienen ahí.
     runs-on: windows-latest
     steps:
@@ -52,7 +53,7 @@ jobs:
           case "${{ inputs.modo }}" in
             simulacro) python run_daily.py --dry-run --at 23:59 ;;
             comprobar) python publish.py --check ;;
-            *)         python run_daily.py ;;
+            *)         python run_daily.py --loop-minutes 325 ;;
           esac
       - name: Guardar estado
         if: always()
@@ -60,3 +61,11 @@ jobs:
         run: |
           git add history.json public token.enc
           git diff --cached --quiet || (git commit -m "estado $(date -u +%F)" && git pull --rebase --quiet && git push)
+      - name: Lanzar el relevo
+        # Un workflow_dispatch lanzado con el GITHUB_TOKEN sí crea una ejecución
+        # nueva (los demás eventos no). Espera su turno por la `concurrency`.
+        if: "!cancelled() && (github.event_name == 'schedule' || inputs.modo == 'normal')"
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run daily.yml -f modo=normal

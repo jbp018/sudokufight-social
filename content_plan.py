@@ -161,7 +161,10 @@ def build_day(today: date, history: list) -> list:
     if not any(p["slot"] == "post" for p in pieces):
         live = store_version()
         if live:
-            announced = {h.get("ref") for h in history if h["type"] == "novedad"}
+            # Solo cuenta como anunciada la que de verdad salió: una pieza planificada
+            # que no llegó a publicarse (el servidor no corrió) tiene que volver a tocar.
+            announced = {h.get("ref") for h in history
+                         if h["type"] == "novedad" and h["done"] and not h.get("skipped")}
             pending = []
             for n in extra_cards.NOVEDADES:
                 if _vt(n["desde"]) > _vt(live):

@@ -130,7 +130,10 @@ def cleanup_old_images(today: date) -> None:
                 f.unlink()
 
 
-def main():
+POLL_SECONDS = 180  # cada cuánto mira el plan un proceso en modo bucle
+
+
+def parse_args():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--sample", action="store_true", help="datos de muestra, sin llamar a la API")
     p.add_argument("--key", default=os.environ.get("ADMIN_KEY", ""))
@@ -138,17 +141,24 @@ def main():
     p.add_argument("--dry-run", action="store_true", help="dibuja, pero no publica ni guarda nada")
     p.add_argument("--at", help="HH:MM: simular otra hora (por defecto, la actual)")
     p.add_argument("--date", help="YYYY-MM-DD: simular otro día (solo con --dry-run)")
+    p.add_argument("--loop-minutes", type=float, default=0,
+                   help="en vez de una sola pasada, quedarse mirando el plan este rato y publicar cada pieza a su hora")
     args = p.parse_args()
-
     if args.date and not args.dry_run:
         sys.exit("--date solo se puede usar con --dry-run")
-    today = date.fromisoformat(args.date) if args.date else hoy()
-    now_hhmm = args.at or T.ahora().strftime("%H:%M")
     if not args.sample and not args.key:
         sys.exit("Falta ADMIN_KEY (o usa --sample)")
+    return args
+
+
+def run_pass(args, state: dict) -> int:
+    """Una pasada: publica lo que ya toca y aún no salió. Devuelve cuántas cosas fallaron.
+    `state` recuerda entre pasadas (modo bucle) qué piezas ya fallaron y si se probó el token hoy."""
+    today = date.fromisoformat(args.date) if args.date else hoy()
+    now_hhmm = args.at or T.ahora().strftime("%H:%M")
 
     plan = get_plan(today, dry_run=args.dry_run)
-    due = [h for h in plan if not h["done"] and h["time"] <= now_hhmm]
+    due = [h for h in plan if not h["done"] and h["time"] <= now_hhmm and (today, h["n"]) not in state["failed"]]
     if now_hhmm > LAST_PUBLISH and due:
         print(f"Son las {now_hhmm}: demasiado tarde para publicar, se omiten {len(due)} piezas")
         if not args.dry_run:
@@ -156,14 +166,17 @@ def main():
                 mark_done(today, h["n"], skipped=True)
             from publish import save_state
             save_state(f"estado {today} omitidas")
-        return
-    print(f"{today} {now_hhmm}: {len(plan)} piezas en el plan, {len(due)} pendientes de publicar ahora")
+        return 0
+    if due or not state["quiet"]:
+        print(f"{today} {now_hhmm}: {len(plan)} piezas en el plan, {len(due)} pendientes de publicar ahora")
+    state["quiet"] = args.loop_minutes > 0  # en bucle, solo se habla cuando hay algo que hacer
 
     T.OUTPUT.mkdir(exist_ok=True)
     failures = 0
     if not args.dry_run:
         cleanup_old_images(today)
-        if not args.sample:
+        if not args.sample and state.get("token_day") != today:
+            state["token_day"] = today  # una vez al día basta (y no se repite un fallo cada pasada)
             try:
                 token_store.maybe_refresh(today)
             except RuntimeError as e:  # el token aún vale: se sigue publicando, pero la ejecución falla a la vista
@@ -193,8 +206,25 @@ def main():
             time.sleep(20)  # que las stories salgan en orden
         except Exception as e:  # una pieza que falla no bloquea las demás
             failures += 1
+            state["failed"].add((today, piece["n"]))  # no se reintenta en esta ejecución
             print(f"- {label}: ERROR {type(e).__name__}: {e}")
     T.set_format("story")
+    return failures
+
+
+def main():
+    args = parse_args()
+    state = {"failed": set(), "quiet": False}
+    failures = run_pass(args, state)
+    if args.loop_minutes:
+        # GitHub lanza los trabajos programados cuando quiere (a veces uno al día), así
+        # que el trabajo se queda vivo y publica cada pieza a su hora. Al terminar,
+        # el workflow lanza el siguiente relevo (ver .github/workflows/daily.yml).
+        deadline = time.time() + args.loop_minutes * 60
+        while time.time() + POLL_SECONDS < deadline:
+            time.sleep(POLL_SECONDS)
+            failures += run_pass(args, state)
+        print(f"Fin del turno ({args.loop_minutes:g} min).")
     if failures:
         sys.exit(1)
 

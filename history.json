@@ -2171,10 +2171,10 @@
     "type": "novedad",
     "time": "12:00",
     "args": {
-      "id": "shareDaily",
-      "repost": true
+      "id": "adviento",
+      "repost": false
     },
-    "ref": "shareDaily:visual",
+    "ref": "adviento",
     "done": false,
     "n": 1
   },
