@@ -2152,5 +2152,52 @@
     "ref": "euler",
     "done": false,
     "n": 2
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-02"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "post",
+    "type": "novedad",
+    "time": "12:00",
+    "args": {
+      "id": "shareDaily",
+      "repost": true
+    },
+    "ref": "shareDaily:visual",
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "story",
+    "type": "duel_month",
+    "time": "14:00",
+    "args": {},
+    "ref": null,
+    "done": false,
+    "n": 2
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "xyz_wing"
+    },
+    "ref": "xyz_wing",
+    "done": false,
+    "n": 3
   }
 ]
