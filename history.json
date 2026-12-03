@@ -2199,5 +2199,41 @@
     "ref": "xyz_wing",
     "done": false,
     "n": 3
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "story",
+    "type": "edu",
+    "time": "15:30",
+    "args": {
+      "item": "navidad_calendario"
+    },
+    "ref": "navidad_calendario",
+    "done": false,
+    "n": 4
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "story",
+    "type": "edu",
+    "time": "17:00",
+    "args": {
+      "item": "adviento_premios"
+    },
+    "ref": "adviento_premios",
+    "done": false,
+    "n": 5
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "story",
+    "type": "edu",
+    "time": "18:30",
+    "args": {
+      "item": "adviento_regalo"
+    },
+    "ref": "adviento_regalo",
+    "done": false,
+    "n": 6
   }
 ]
