@@ -23,26 +23,6 @@
   }
  },
  {
-  "id": "adviento_premios",
-  "kind": "navidad",
-  "title": "Los premios del calendario",
-  "body": "8 casillas: un logro. 16 casillas: otro logro. 24 casillas: un logro sorpresa, 7 días de Premium y un código para regalar una semana de Premium a un amigo.",
-  "estacional": {
-   "desde": "12-03",
-   "hasta": "12-23"
-  }
- },
- {
-  "id": "adviento_regalo",
-  "kind": "navidad",
-  "title": "Un código para regalar",
-  "body": "Quien abra las 24 casillas recibe el día de Navidad un código. Tu amigo lo canjea en la app y se lleva una semana de Premium. Se puede regalar a quien tú quieras.",
-  "estacional": {
-   "desde": "12-05",
-   "hasta": "12-24"
-  }
- },
- {
   "id": "adviento_sorpresa",
   "kind": "navidad",
   "title": "Un logro que no puedes ver",
