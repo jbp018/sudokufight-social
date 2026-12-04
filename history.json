@@ -2235,5 +2235,53 @@
     "ref": "adviento_regalo",
     "done": true,
     "n": 6
+  },
+  {
+    "date": "2026-12-04",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-03"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-04",
+    "slot": "post",
+    "type": "edu",
+    "time": "13:00",
+    "args": {
+      "item": "xwing"
+    },
+    "ref": "xwing",
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-12-04",
+    "slot": "story",
+    "type": "achievement",
+    "time": "14:00",
+    "args": {
+      "title": "Polifacético"
+    },
+    "ref": "Polifacético",
+    "done": false,
+    "n": 2
+  },
+  {
+    "date": "2026-12-04",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "adviento_cuenta"
+    },
+    "ref": "adviento_cuenta",
+    "done": false,
+    "n": 3
   }
 ]
