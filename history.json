@@ -2283,5 +2283,54 @@
     "ref": "adviento_cuenta",
     "done": true,
     "n": 3
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-04"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "post",
+    "type": "novedad",
+    "time": "12:00",
+    "args": {
+      "id": "shareDaily",
+      "repost": true
+    },
+    "ref": "shareDaily:visual",
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "story",
+    "type": "edu",
+    "time": "14:00",
+    "args": {
+      "item": "adviento_sorpresa"
+    },
+    "ref": "adviento_sorpresa",
+    "done": false,
+    "n": 2
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "adviento_como"
+    },
+    "ref": "adviento_como",
+    "done": false,
+    "n": 3
   }
 ]
