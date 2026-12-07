@@ -2415,5 +2415,39 @@
     "ref": "navidad_calendario",
     "done": true,
     "n": 2
+  },
+  {
+    "date": "2026-12-08",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-07"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-08",
+    "slot": "post",
+    "type": "edu",
+    "time": "13:00",
+    "args": {
+      "item": "single_desnudo"
+    },
+    "ref": "single_desnudo",
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-12-08",
+    "slot": "story",
+    "type": "duel_month",
+    "time": "19:30",
+    "args": {},
+    "ref": null,
+    "done": false,
+    "n": 2
   }
 ]
