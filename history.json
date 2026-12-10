@@ -2473,5 +2473,41 @@
     "ref": "adviento_cuenta",
     "done": true,
     "n": 1
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-09"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "story",
+    "type": "edu",
+    "time": "14:00",
+    "args": {
+      "item": "leer_fila"
+    },
+    "ref": "leer_fila",
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "modo_individual"
+    },
+    "ref": "modo_individual",
+    "done": false,
+    "n": 2
   }
 ]
