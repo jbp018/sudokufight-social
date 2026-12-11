@@ -2555,7 +2555,7 @@
       "item": "invita_amigo"
     },
     "ref": "invita_amigo",
-    "done": false,
+    "done": true,
     "n": 3
   }
 ]
