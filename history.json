@@ -2531,8 +2531,9 @@
       "item": "apuntadores"
     },
     "ref": "apuntadores",
-    "done": false,
-    "n": 1
+    "done": true,
+    "n": 1,
+    "skipped": true
   },
   {
     "date": "2026-12-11",
