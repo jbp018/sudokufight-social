@@ -2509,5 +2509,53 @@
     "ref": "modo_individual",
     "done": true,
     "n": 2
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-10"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "post",
+    "type": "edu",
+    "time": "13:00",
+    "args": {
+      "item": "apuntadores"
+    },
+    "ref": "apuntadores",
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "story",
+    "type": "edu",
+    "time": "14:00",
+    "args": {
+      "item": "limpia_al_colocar"
+    },
+    "ref": "limpia_al_colocar",
+    "done": false,
+    "n": 2
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "invita_amigo"
+    },
+    "ref": "invita_amigo",
+    "done": false,
+    "n": 3
   }
 ]
