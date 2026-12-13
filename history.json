@@ -2594,5 +2594,29 @@
     "ref": "nombre",
     "done": true,
     "n": 2
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-12"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "story",
+    "type": "edu",
+    "time": "14:00",
+    "args": {
+      "item": "app_estadisticas"
+    },
+    "ref": "app_estadisticas",
+    "done": false,
+    "n": 1
   }
 ]
