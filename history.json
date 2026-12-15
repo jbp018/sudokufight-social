@@ -2664,5 +2664,63 @@
     "ref": "adviento_como",
     "done": true,
     "n": 3
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-14"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "post",
+    "type": "ranking_year",
+    "time": "12:30",
+    "args": {},
+    "ref": null,
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "post",
+    "type": "edu",
+    "time": "13:00",
+    "args": {
+      "item": "pares_ocultos"
+    },
+    "ref": "pares_ocultos",
+    "done": false,
+    "n": 2
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "story",
+    "type": "edu",
+    "time": "14:00",
+    "args": {
+      "item": "sabado_medio"
+    },
+    "ref": "sabado_medio",
+    "done": false,
+    "n": 3
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "adviento_sorpresa"
+    },
+    "ref": "adviento_sorpresa",
+    "done": false,
+    "n": 4
   }
 ]
