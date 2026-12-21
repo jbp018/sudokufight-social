@@ -2786,19 +2786,12 @@
   {
     "date": "2026-12-17",
     "slot": "story",
-<<<<<<< Updated upstream
     "type": "edu",
     "time": "19:30",
     "args": {
       "item": "analiza_derrotas"
     },
     "ref": "analiza_derrotas",
-=======
-    "type": "duel_month",
-    "time": "19:30",
-    "args": {},
-    "ref": null,
->>>>>>> Stashed changes
     "done": false,
     "n": 2
   }

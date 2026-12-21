@@ -67,6 +67,13 @@ def git_push() -> None:
     raise RuntimeError("git push falló 4 veces seguidas")
 
 
+def sync() -> None:
+    """Trae lo último del repo antes de mirar el plan (solo en la nube): si otra
+    ejecución ya creó el plan de hoy, se usa ese y no se crea otro distinto."""
+    if REPO:
+        subprocess.run(["git", "pull", "--rebase", "--autostash", "--quiet"], cwd=HOST_REPO)
+
+
 def save_state(message: str) -> None:
     """Guarda en el repo qué piezas ya se publicaron (history.json) y las
     imágenes. Se llama tras CADA pieza: si la ejecución muere a medias, el
@@ -74,6 +81,8 @@ def save_state(message: str) -> None:
     la nube; en local no hace nada."""
     if not REPO:
         return
+    if "<<<<<<<" in (HOST_REPO / "history.json").read_text(encoding="utf-8"):
+        raise RuntimeError("history.json tiene marcas de conflicto de git: no se guarda (se rompería el bot)")
     paths = ["history.json", "public"] + (["token.enc"] if (HOST_REPO / "token.enc").exists() else [])
     git("add", *paths)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=HOST_REPO).returncode != 0:

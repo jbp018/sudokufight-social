@@ -23,7 +23,7 @@ import extra_cards
 import ranking_cards
 import theme as T
 import token_store
-from content_plan import get_plan, mark_done
+from content_plan import get_plan, load_history, mark_done
 from theme import MESES, fecha_es, fetch_rankings, hoy
 
 KEEP_DAYS = 7
@@ -157,7 +157,14 @@ def run_pass(args, state: dict) -> int:
     today = date.fromisoformat(args.date) if args.date else hoy()
     now_hhmm = args.at or T.ahora().strftime("%H:%M")
 
+    cloud = not args.dry_run and not args.sample and bool(os.environ.get("GITHUB_REPOSITORY"))
+    if cloud:
+        import publish
+        publish.sync()
+    fresh = not any(h["date"] == today.isoformat() for h in load_history())
     plan = get_plan(today, dry_run=args.dry_run)
+    if cloud and fresh:  # el plan de un día se sube nada más crearlo: así no puede haber dos distintos
+        publish.save_state(f"plan {today}")
     due = [h for h in plan if not h["done"] and h["time"] <= now_hhmm and (today, h["n"]) not in state["failed"]]
     if now_hhmm > LAST_PUBLISH and due:
         print(f"Son las {now_hhmm}: demasiado tarde para publicar, se omiten {len(due)} piezas")

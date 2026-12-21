@@ -29,6 +29,9 @@ jobs:
     # Windows: las tarjetas usan Segoe UI y Segoe UI Emoji, que solo vienen ahí.
     runs-on: windows-latest
     steps:
+      - name: Hora de arranque
+        shell: bash
+        run: echo "START=$(date +%s)" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
@@ -59,6 +62,7 @@ jobs:
         if: always()
         shell: bash
         run: |
+          if grep -q '^<<<<<<<' history.json; then echo "history.json tiene marcas de conflicto: no se guarda"; exit 1; fi
           git add history.json public token.enc
           git diff --cached --quiet || (git commit -m "estado $(date -u +%F)" && git pull --rebase --quiet && git push)
       - name: Lanzar el relevo
@@ -68,4 +72,8 @@ jobs:
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run daily.yml -f modo=normal
+        run: |
+          # Si terminó enseguida es que algo falla: relanzar solo haría un bucle de fallos.
+          # El cron de respaldo lo reintenta cada pocas horas.
+          if [ $(( $(date +%s) - START )) -lt 1800 ]; then echo "terminó antes de 30 min: no se relanza"; exit 0; fi
+          gh workflow run daily.yml -f modo=normal
