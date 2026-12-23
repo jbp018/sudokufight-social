@@ -2900,5 +2900,41 @@
     "ref": "apuntador_tres",
     "done": true,
     "n": 2
+  },
+  {
+    "date": "2026-12-24",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-23"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-24",
+    "slot": "story",
+    "type": "edu",
+    "time": "09:30",
+    "args": {
+      "item": "adviento_ultimo"
+    },
+    "ref": "adviento_ultimo",
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-12-24",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "racha_reto"
+    },
+    "ref": "racha_reto",
+    "done": false,
+    "n": 2
   }
 ]
