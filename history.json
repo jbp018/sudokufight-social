@@ -2936,5 +2936,17 @@
     "ref": "racha_reto",
     "done": false,
     "n": 2
+  },
+  {
+    "date": "2026-12-24",
+    "slot": "story",
+    "type": "felicitacion",
+    "time": "19:00",
+    "args": {
+      "card": "navidad"
+    },
+    "ref": null,
+    "done": false,
+    "n": 3
   }
 ]

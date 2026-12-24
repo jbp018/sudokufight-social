@@ -146,6 +146,11 @@ def build_day(today: date, history: list) -> list:
             add(slot, "edu", i["fijo"]["hora"], {"item": i["id"]}, i["id"])
     seasonal_ids = [i["id"] for i in seasonal if not i.get("fijo")]
 
+    # Felicitaciones (felicitaciones.py): Nochebuena y Nochevieja por la tarde.
+    for md, card in (("2026-12-24", "navidad"), ("2026-12-31", "ano_nuevo")):
+        if iso == md:
+            add("story", "felicitacion", "19:00", {"card": card})
+
     taken_edu = set()
     edu_ids = [i["id"] for i in extra_cards.EDU if not i.get("estacional")]
     if today.weekday() in (1, 4) and not fixed_post:  # martes y viernes: los posts, mejor con diagrama

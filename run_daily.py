@@ -20,6 +20,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import extra_cards
+import felicitaciones
 import ranking_cards
 import theme as T
 import token_store
@@ -67,6 +68,8 @@ def render_piece(piece: dict, data: dict | None, out: Path, today: date) -> bool
     elif ctype == "ranking_year":
         sub = f"{a['year']} · final" if a.get("final") else f"a {fecha_es(today)}"
         ranking_cards.render_card("year", data, out, sub)
+    elif ctype == "felicitacion":
+        getattr(felicitaciones, a["card"])(out)
     elif ctype == "duel_month":
         extra_cards.render_duel_card("month", data, out)
     elif ctype == "achievement":
@@ -192,7 +195,7 @@ def run_pass(args, state: dict) -> int:
     for piece in due:
         label = f"{piece['time']} {piece['slot']} {piece['type']} {piece.get('ref') or ''}".strip()
         try:
-            data = fetch_for(piece, args.base_url, args.key, args.sample) if piece["type"] not in ("edu", "achievement", "novedad") else None
+            data = fetch_for(piece, args.base_url, args.key, args.sample) if piece["type"] not in ("edu", "achievement", "novedad", "felicitacion") else None
             out = T.OUTPUT / f"{today}_{piece['n']}_{piece['type']}.png"
             if not render_piece(piece, data, out, today):
                 print(f"- {label}: sin datos que mostrar, se omite")
