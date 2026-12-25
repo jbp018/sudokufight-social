@@ -2994,5 +2994,29 @@
     "ref": null,
     "done": true,
     "n": 3
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-25"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-26",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "navidad_comparte"
+    },
+    "ref": "navidad_comparte",
+    "done": false,
+    "n": 1
   }
 ]
