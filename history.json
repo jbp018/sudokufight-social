@@ -3018,5 +3018,41 @@
     "ref": "navidad_comparte",
     "done": true,
     "n": 1
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-26"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "story",
+    "type": "edu",
+    "time": "14:00",
+    "args": {
+      "item": "proposito"
+    },
+    "ref": "proposito",
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-12-27",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "cambia_de_zona"
+    },
+    "ref": "cambia_de_zona",
+    "done": false,
+    "n": 2
   }
 ]
