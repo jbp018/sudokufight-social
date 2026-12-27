@@ -3052,7 +3052,7 @@
       "item": "cambia_de_zona"
     },
     "ref": "cambia_de_zona",
-    "done": false,
+    "done": true,
     "n": 2
   }
 ]
