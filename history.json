@@ -3100,5 +3100,53 @@
     "ref": "navidad_sobremesa",
     "done": true,
     "n": 3
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-28"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "post",
+    "type": "edu",
+    "time": "13:00",
+    "args": {
+      "item": "pares_desnudos"
+    },
+    "ref": "pares_desnudos",
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "story",
+    "type": "edu",
+    "time": "14:00",
+    "args": {
+      "item": "tamanos"
+    },
+    "ref": "tamanos",
+    "done": false,
+    "n": 2
+  },
+  {
+    "date": "2026-12-29",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "navidad_reglas"
+    },
+    "ref": "navidad_reglas",
+    "done": false,
+    "n": 3
   }
 ]
