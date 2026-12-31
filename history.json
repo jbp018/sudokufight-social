@@ -3208,5 +3208,103 @@
     "ref": null,
     "done": true,
     "n": 2
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "story",
+    "type": "champion_day",
+    "time": "07:00",
+    "args": {
+      "day": "2026-12-31"
+    },
+    "ref": null,
+    "done": false,
+    "n": 0
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "story",
+    "type": "ranking_month",
+    "time": "07:10",
+    "args": {
+      "month": "2026-12",
+      "final": true
+    },
+    "ref": null,
+    "done": false,
+    "n": 1
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "story",
+    "type": "champion_month",
+    "time": "09:00",
+    "args": {
+      "month": "2026-12"
+    },
+    "ref": null,
+    "done": false,
+    "n": 2
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "story",
+    "type": "champion_year",
+    "time": "09:10",
+    "args": {
+      "year": "2026"
+    },
+    "ref": null,
+    "done": false,
+    "n": 3
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "post",
+    "type": "champion_year",
+    "time": "12:30",
+    "args": {
+      "year": "2026"
+    },
+    "ref": null,
+    "done": false,
+    "n": 4
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "post",
+    "type": "edu",
+    "time": "13:00",
+    "args": {
+      "item": "single_oculto"
+    },
+    "ref": "single_oculto",
+    "done": false,
+    "n": 5
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "post",
+    "type": "ranking_year",
+    "time": "18:00",
+    "args": {
+      "year": "2026",
+      "final": true
+    },
+    "ref": null,
+    "done": false,
+    "n": 6
+  },
+  {
+    "date": "2027-01-01",
+    "slot": "story",
+    "type": "edu",
+    "time": "19:30",
+    "args": {
+      "item": "navidad_decoracion"
+    },
+    "ref": "navidad_decoracion",
+    "done": false,
+    "n": 7
   }
 ]
