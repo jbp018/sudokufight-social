@@ -3340,7 +3340,7 @@
       "item": "deshacer"
     },
     "ref": "deshacer",
-    "done": false,
+    "done": true,
     "n": 2
   },
   {
